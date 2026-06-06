@@ -18,10 +18,6 @@
 <body>
     <canvas id="tablero-fondo"></canvas>
     
-    <div class="btn counter">
-        <i class="bi bi-eye-fill"></i> <span id="visit-count">0</span>
-    </div>
-    
     <div class="botones-header-derecha">
         <a class="btn primary">Proyectos</a>
         <a href="./tools/tools.html" class="btn primary">Herramientas</a>
@@ -113,37 +109,6 @@
         requestAnimationFrame(draw);
     }
     draw();
-
-    window.addEventListener('DOMContentLoaded', () => {
-        const elementoContador = document.getElementById('visit-count');
-        const urlAPI = "https://api.counterapi.dev/v2/fenas-team-4350/visitas-4350";
-
-        fetch(urlAPI)
-            .then(res => res.json())
-            .then(data => {
-                if (data.counter && data.counter.value !== undefined) {
-                    elementoContador.textContent = data.counter.value;
-                } else if (data.value !== undefined) {
-                    elementoContador.textContent = data.value;
-                }
-            })
-            .catch(() => {
-                elementoContador.textContent = "0";
-            });
-
-        setTimeout(() => {
-            fetch(`${urlAPI}/up`)
-                .then(res => res.json())
-                .then(data => {
-                    if (data.counter && data.counter.value !== undefined) {
-                        elementoContador.textContent = data.counter.value;
-                    } else if (data.value !== undefined) {
-                        elementoContador.textContent = data.value;
-                    }
-                })
-                .catch(err => console.error(err));
-        }, 5000);
-    });
 
     const nombres = ["Feña", "6nandou"];
     let indiceNombre = 0;

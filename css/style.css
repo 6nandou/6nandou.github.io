@@ -215,7 +215,7 @@ hr {
     z-index: 10;
 }
 
-.btn.primary, .btn.counter {
+.btn.primary {
     width: fit-content;
     border: 1px solid rgba(132, 95, 244, .45);
     background: linear-gradient(180deg, rgba(132, 95, 244, .22), rgba(132, 95, 244, .08));
@@ -228,14 +228,6 @@ hr {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.btn.counter {
-    position: fixed;
-    top: 20px;
-    left: 24px;
-    z-index: 10;
-    cursor: default;
 }
 
 .btn.primary {
@@ -326,10 +318,6 @@ hr {
         width: 100%;
         height: auto;
         z-index: 10;
-    }
-
-    .btn.counter {
-        display: none;
     }
 
     .cuadro-central {
@@ -475,10 +463,6 @@ hr {
         z-index: 10;
     }
 
-    .btn.counter {
-        display: none;
-    }
-
     .title hr {
         left: 16px;
         right: 16px;
@@ -527,14 +511,6 @@ hr {
         gap: 12px;
         align-items: center;
         z-index: 10;
-    }
-
-    .btn.counter {
-        display: none;
-    }
-
-    .btn.counter {
-        top: calc(50vh + 33vh + 15px);
     }
 
     .presentacion {

@@ -128,7 +128,7 @@
         });
 
     setTimeout(() => {
-        fetch(`${urlAPI}/increment`)
+        fetch(`${urlAPI}/up`)
             .then(res => res.json())
             .then(data => {
                 if (data.counter && data.counter.value) {

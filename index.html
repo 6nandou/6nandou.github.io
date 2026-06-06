@@ -114,6 +114,31 @@
     }
     draw();
 
+    window.addEventListener('DOMContentLoaded', () => {
+    const elementoContador = document.getElementById('visit-count');
+    const urlAPI = "https://api.counterapi.dev/v2/fenas-team-4350/counters/visitas";
+
+    fetch(urlAPI)
+        .then(res => res.json())
+        .then(data => {
+            elementoContador.textContent = data.counter.value || 0;
+        })
+        .catch(() => {
+            elementoContador.textContent = "0";
+        });
+
+    setTimeout(() => {
+        fetch(`${urlAPI}/increment`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.counter && data.counter.value) {
+                    elementoContador.textContent = data.counter.value;
+                }
+            })
+            .catch(err => console.error(err));
+    }, 5000);
+    });
+
     const nombres = ["Feña", "6nandou"];
     let indiceNombre = 0;
     let indiceCaracter = 0;

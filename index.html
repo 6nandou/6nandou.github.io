@@ -115,28 +115,34 @@
     draw();
 
     window.addEventListener('DOMContentLoaded', () => {
-    const elementoContador = document.getElementById('visit-count');
-    const urlAPI = "https://api.counterapi.dev/v2/fenas-team-4350/visitas-4350";
+        const elementoContador = document.getElementById('visit-count');
+        const urlAPI = "https://api.counterapi.dev/v2/fenas-team-4350/visitas-4350";
 
-    fetch(urlAPI)
-        .then(res => res.json())
-        .then(data => {
-            elementoContador.textContent = data.counter.value || 0;
-        })
-        .catch(() => {
-            elementoContador.textContent = "0";
-        });
-
-    setTimeout(() => {
-        fetch(`${urlAPI}/up`)
+        fetch(urlAPI)
             .then(res => res.json())
             .then(data => {
-                if (data.counter && data.counter.value) {
+                if (data.counter && data.counter.value !== undefined) {
                     elementoContador.textContent = data.counter.value;
+                } else if (data.value !== undefined) {
+                    elementoContador.textContent = data.value;
                 }
             })
-            .catch(err => console.error(err));
-    }, 5000);
+            .catch(() => {
+                elementoContador.textContent = "0";
+            });
+
+        setTimeout(() => {
+            fetch(`${urlAPI}/up`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.counter && data.counter.value !== undefined) {
+                        elementoContador.textContent = data.counter.value;
+                    } else if (data.value !== undefined) {
+                        elementoContador.textContent = data.value;
+                    }
+                })
+                .catch(err => console.error(err));
+        }, 5000);
     });
 
     const nombres = ["Feña", "6nandou"];
